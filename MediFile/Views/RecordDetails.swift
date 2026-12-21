@@ -19,6 +19,7 @@ struct RecordDetails: View {
                         Text(verbatim: record.title).font(.title2.bold())
                         Label { Text(record.category.title) } icon: { Image(systemName: record.category.symbol) }
                         Text(record.date, style: .date)
+                        RecordPinButton(record: record)
                     }
                     if !record.tags.isEmpty {
                         Section("Tags") { Text(verbatim: record.tags) }
@@ -95,6 +96,35 @@ private struct StoredDocument: View {
         .task(id: id) {
             do { data = try await model.attachment(id) }
             catch { failed = true }
+        }
+    }
+}
+
+private struct RecordPinButton: View {
+    let record: MedicalRecord
+    @Environment(DashboardModel.self) private var model
+    @State private var saving = false
+    @State private var failed = false
+
+    var body: some View {
+        Button {
+            saving = true
+            Task {
+                defer { saving = false }
+                do { try await model.togglePin(record) }
+                catch { failed = true }
+            }
+        } label: {
+            if record.isPinned {
+                Label("Unpin record", systemImage: "pin.slash")
+            } else {
+                Label("Pin to top", systemImage: "pin")
+            }
+        }
+        .disabled(saving)
+        .sensoryFeedback(.selection, trigger: record.isPinned)
+        .alert("Could not update pin", isPresented: $failed) {
+            Button("OK", role: .cancel) {}
         }
     }
 }
