@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/attachments/{blob} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow get, delete: if owner();
+      allow create: if owner()
+        && blob.matches('[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}')
+        && request.resource.size > 0
+        && request.resource.size <= 20971520
+        && request.resource.contentType == 'application/octet-stream';
+    }
+  }
+}

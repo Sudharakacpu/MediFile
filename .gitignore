@@ -1,0 +1,6 @@
+# Local Firebase client configuration
+GoogleService-Info.plist
+
+# Local Xcode state
+**/xcuserdata/
+.DS_Store

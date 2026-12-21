@@ -6,7 +6,24 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		6D7FEC8130D7EB7F0091A844 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D7FEC8030D7EB7F0091A844 /* WidgetKit.framework */; };
+		6D7FEC8330D7EB7F0091A844 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6D7FEC8230D7EB7F0091A844 /* SwiftUI.framework */; };
+		6D7FEC8E30D7EB820091A844 /* MediFileWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6D7FEC7E30D7EB7F0091A844 /* MediFileWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6D7FECA030D80DA00091A844 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6D7FEC9F30D80DA00091A844 /* FirebaseCore */; };
+		6D7FECA230D80DAB0091A844 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 6D7FECA130D80DAB0091A844 /* FirebaseAuth */; };
+		6D7FECA430D80DB60091A844 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 6D7FECA330D80DB60091A844 /* FirebaseFirestore */; };
+		6D7FECA630D80DBE0091A844 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 6D7FECA530D80DBE0091A844 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		6D7FEC8C30D7EB820091A844 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6DFE78B0300F347C00274433 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6D7FEC7D30D7EB7F0091A844;
+			remoteInfo = MediFileWidgetsExtension;
+		};
 		6DFE78CB300F347E00274433 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6DFE78B0300F347C00274433 /* Project object */;
@@ -23,13 +40,65 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		6D7FEC9330D7EB820091A844 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6D7FEC8E30D7EB820091A844 /* MediFileWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		6D7C162D30D7D63D003C070F /* MediFile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MediFile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D7FEC7E30D7EB7F0091A844 /* MediFileWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MediFileWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D7FEC8030D7EB7F0091A844 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		6D7FEC8230D7EB7F0091A844 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		6D7FEC9430D7EB8D0091A844 /* MediFileWidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MediFileWidgetsExtension.entitlements; sourceTree = "<group>"; };
 		6DFE78B8300F347C00274433 /* new.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = new.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6DFE78CA300F347E00274433 /* newTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = newTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6DFE78D4300F347E00274433 /* newUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = newUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		6D7FEC8F30D7EB820091A844 /* Exceptions for "MediFileWidgets" folder in "MediFileWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 6D7FEC7D30D7EB7F0091A844 /* MediFileWidgetsExtension */;
+		};
+		6D7FEC9630D7EB8E0091A844 /* Exceptions for "MediFile" folder in "MediFile" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 6D7C162C30D7D63D003C070F /* MediFile */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		6D7C162E30D7D63D003C070F /* MediFile */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				6D7FEC9630D7EB8E0091A844 /* Exceptions for "MediFile" folder in "MediFile" target */,
+			);
+			path = MediFile;
+			sourceTree = "<group>";
+		};
+		6D7FEC8430D7EB7F0091A844 /* MediFileWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				6D7FEC8F30D7EB820091A844 /* Exceptions for "MediFileWidgets" folder in "MediFileWidgetsExtension" target */,
+			);
+			path = MediFileWidgets;
+			sourceTree = "<group>";
+		};
 		6DFE78BA300F347C00274433 /* new */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = new;
@@ -48,6 +117,26 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		6D7C162A30D7D63D003C070F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D7FECA030D80DA00091A844 /* FirebaseCore in Frameworks */,
+				6D7FECA630D80DBE0091A844 /* FirebaseStorage in Frameworks */,
+				6D7FECA230D80DAB0091A844 /* FirebaseAuth in Frameworks */,
+				6D7FECA430D80DB60091A844 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D7FEC7B30D7EB7F0091A844 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D7FEC8330D7EB7F0091A844 /* SwiftUI.framework in Frameworks */,
+				6D7FEC8130D7EB7F0091A844 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6DFE78B5300F347C00274433 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -72,12 +161,25 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6D7FEC7F30D7EB7F0091A844 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6D7FEC8030D7EB7F0091A844 /* WidgetKit.framework */,
+				6D7FEC8230D7EB7F0091A844 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		6DFE78AF300F347C00274433 = {
 			isa = PBXGroup;
 			children = (
+				6D7FEC9430D7EB8D0091A844 /* MediFileWidgetsExtension.entitlements */,
 				6DFE78BA300F347C00274433 /* new */,
 				6DFE78CD300F347E00274433 /* newTests */,
 				6DFE78D7300F347E00274433 /* newUITests */,
+				6D7C162E30D7D63D003C070F /* MediFile */,
+				6D7FEC8430D7EB7F0091A844 /* MediFileWidgets */,
+				6D7FEC7F30D7EB7F0091A844 /* Frameworks */,
 				6DFE78B9300F347C00274433 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +190,8 @@
 				6DFE78B8300F347C00274433 /* new.app */,
 				6DFE78CA300F347E00274433 /* newTests.xctest */,
 				6DFE78D4300F347E00274433 /* newUITests.xctest */,
+				6D7C162D30D7D63D003C070F /* MediFile.app */,
+				6D7FEC7E30D7EB7F0091A844 /* MediFileWidgetsExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +199,56 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		6D7C162C30D7D63D003C070F /* MediFile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6D7C163530D7D642003C070F /* Build configuration list for PBXNativeTarget "MediFile" */;
+			buildPhases = (
+				6D7C162930D7D63D003C070F /* Sources */,
+				6D7C162A30D7D63D003C070F /* Frameworks */,
+				6D7C162B30D7D63D003C070F /* Resources */,
+				6D7FEC9330D7EB820091A844 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6D7FEC8D30D7EB820091A844 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6D7C162E30D7D63D003C070F /* MediFile */,
+			);
+			name = MediFile;
+			packageProductDependencies = (
+				6D7FEC9F30D80DA00091A844 /* FirebaseCore */,
+				6D7FECA130D80DAB0091A844 /* FirebaseAuth */,
+				6D7FECA330D80DB60091A844 /* FirebaseFirestore */,
+				6D7FECA530D80DBE0091A844 /* FirebaseStorage */,
+			);
+			productName = MediFile;
+			productReference = 6D7C162D30D7D63D003C070F /* MediFile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6D7FEC7D30D7EB7F0091A844 /* MediFileWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6D7FEC9030D7EB820091A844 /* Build configuration list for PBXNativeTarget "MediFileWidgetsExtension" */;
+			buildPhases = (
+				6D7FEC7A30D7EB7F0091A844 /* Sources */,
+				6D7FEC7B30D7EB7F0091A844 /* Frameworks */,
+				6D7FEC7C30D7EB7F0091A844 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6D7FEC8430D7EB7F0091A844 /* MediFileWidgets */,
+			);
+			name = MediFileWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = MediFileWidgetsExtension;
+			productReference = 6D7FEC7E30D7EB7F0091A844 /* MediFileWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		6DFE78B7300F347C00274433 /* new */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6DFE78DE300F347E00274433 /* Build configuration list for PBXNativeTarget "new" */;
@@ -170,9 +324,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2660;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
+					6D7C162C30D7D63D003C070F = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					6D7FEC7D30D7EB7F0091A844 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					6DFE78B7300F347C00274433 = {
 						CreatedOnToolsVersion = 26.6;
 					};
@@ -195,6 +355,9 @@
 			);
 			mainGroup = 6DFE78AF300F347C00274433;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6D7FEC9C30D805EE0091A844 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6DFE78B9300F347C00274433 /* Products */;
 			projectDirPath = "";
@@ -203,11 +366,27 @@
 				6DFE78B7300F347C00274433 /* new */,
 				6DFE78C9300F347E00274433 /* newTests */,
 				6DFE78D3300F347E00274433 /* newUITests */,
+				6D7C162C30D7D63D003C070F /* MediFile */,
+				6D7FEC7D30D7EB7F0091A844 /* MediFileWidgetsExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		6D7C162B30D7D63D003C070F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D7FEC7C30D7EB7F0091A844 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6DFE78B6300F347C00274433 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -232,6 +411,20 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		6D7C162930D7D63D003C070F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D7FEC7A30D7EB7F0091A844 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		6DFE78B4300F347C00274433 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -256,6 +449,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		6D7FEC8D30D7EB820091A844 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6D7FEC7D30D7EB7F0091A844 /* MediFileWidgetsExtension */;
+			targetProxy = 6D7FEC8C30D7EB820091A844 /* PBXContainerItemProxy */;
+		};
 		6DFE78CC300F347E00274433 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 6DFE78B7300F347C00274433 /* new */;
@@ -269,6 +467,164 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		6D7C163630D7D642003C070F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MediFile/MediFile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MediFile/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan paper documents into your medical records. Text recognition runs on this device.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock MediFile to view your private medical records.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudharakaa.MediFile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6D7C163730D7D642003C070F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MediFile/MediFile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MediFile/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan paper documents into your medical records. Text recognition runs on this device.";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock MediFile to view your private medical records.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudharakaa.MediFile;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6D7FEC9130D7EB820091A844 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MediFileWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MediFileWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MediFileWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudharakaa.MediFile.MediFileWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Debug;
+		};
+		6D7FEC9230D7EB820091A844 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MediFileWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MediFileWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MediFileWidgets;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sudharakaa.MediFile.MediFileWidgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Release;
+		};
 		6DFE78DC300F347E00274433 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -395,16 +751,20 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = new/MedPulse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = GBBU2JZCAZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MedPulse;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "MedPulse reads your medications and dose history to show recent doses and track adherence on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -427,16 +787,20 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = new/MedPulse.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = GBBU2JZCAZ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MedPulse;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "MedPulse reads your medications and dose history to show recent doses and track adherence on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -541,6 +905,24 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		6D7C163530D7D642003C070F /* Build configuration list for PBXNativeTarget "MediFile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D7C163630D7D642003C070F /* Debug */,
+				6D7C163730D7D642003C070F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6D7FEC9030D7EB820091A844 /* Build configuration list for PBXNativeTarget "MediFileWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D7FEC9130D7EB820091A844 /* Debug */,
+				6D7FEC9230D7EB820091A844 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		6DFE78B3300F347C00274433 /* Build configuration list for PBXProject "new" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -578,6 +960,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6D7FEC9C30D805EE0091A844 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6D7FEC9F30D80DA00091A844 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6D7FEC9C30D805EE0091A844 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		6D7FECA130D80DAB0091A844 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6D7FEC9C30D805EE0091A844 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		6D7FECA330D80DB60091A844 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6D7FEC9C30D805EE0091A844 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		6D7FECA530D80DBE0091A844 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6D7FEC9C30D805EE0091A844 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6DFE78B0300F347C00274433 /* Project object */;
 }

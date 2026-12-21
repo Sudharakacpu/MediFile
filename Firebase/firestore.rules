@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/records/{record} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow get, list: if owner();
+      // Deletions overwrite medical fields with a null marker for offline clients.
+      allow create, update: if owner()
+        && record.matches('[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}')
+        && request.resource.data.keys().hasOnly(['metadata', 'object'])
+        && request.resource.data.metadata is string
+        && request.resource.data.metadata.size() <= 900000
+        && request.resource.data.object is string
+        && (request.resource.data.object == '' ||
+            request.resource.data.object.matches('[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}'));
+    }
+  }
+}
