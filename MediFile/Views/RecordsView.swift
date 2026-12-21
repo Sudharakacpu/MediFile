@@ -6,6 +6,7 @@ struct RecordsView: View {
     var selection: Binding<UUID?>? = nil
     @State private var query = ""
     @State private var adding = false
+    @State private var exporting = false
 
     private var matches: [MedicalRecord] {
         records.filter {
@@ -67,8 +68,15 @@ struct RecordsView: View {
             }
         }
         .searchable(text: $query, prompt: "Search titles, text and tags")
+        .sheet(isPresented: $exporting) {
+            ReportBuilder(records: matches)
+        }
         .navigationTitle("Medical Records")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button("Export PDF", systemImage: "square.and.arrow.up") { exporting = true }
+                    .disabled(matches.isEmpty)
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button { adding = true } label: {
                     Label("Add record", systemImage: "plus")

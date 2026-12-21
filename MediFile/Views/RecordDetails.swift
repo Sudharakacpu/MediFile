@@ -6,6 +6,7 @@ struct RecordDetails: View {
     @Environment(DashboardModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var confirming = false
+    @State private var exporting = false
     @State private var deleting = false
     @State private var failed = false
 
@@ -39,6 +40,8 @@ struct RecordDetails: View {
                         }
                     }
                     Section {
+                        Button("Export PDF", systemImage: "square.and.arrow.up") { exporting = true }
+                            .sheet(isPresented: $exporting) { ReportBuilder(records: [record]) }
                         Button("Delete record", role: .destructive) { confirming = true }
                     }
                 }

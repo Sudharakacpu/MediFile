@@ -38,7 +38,7 @@ struct ReportBuilder: View {
                 } header: {
                     Text("Include in PDF")
                 } footer: {
-                    Text("Titles, categories and dates are included. Attachments may contain personal details and metadata.")
+                    Text("Titles, categories and dates are included. Attachments may contain personal details and metadata. The combined attachment limit is 32 MiB.")
                 }
                 Section("Records") {
                     if records.count > 1 {
