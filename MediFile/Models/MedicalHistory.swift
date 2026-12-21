@@ -26,6 +26,7 @@ nonisolated struct MedicalRecord: Identifiable, Sendable {
     var verifiedText: String = ""
     var fileDigest: Data?
     var tags: String = ""
+    var isPinned = false
 }
 
 nonisolated struct Appointment: Identifiable, Sendable, Equatable {

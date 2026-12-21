@@ -2,7 +2,7 @@ import CoreData
 
 /// Core Data schema shared by the protected SQLite store and isolated test stores.
 nonisolated enum HistorySchema {
-    static func makeModel(legacy: Bool = false, version: Int = 5) -> NSManagedObjectModel {
+    static func makeModel(legacy: Bool = false, version: Int = 6) -> NSManagedObjectModel {
         let model = NSManagedObjectModel()
         let profile = entity("Profile", ["account": .stringAttributeType, "name": .stringAttributeType])
         if !legacy && version >= 5 {
@@ -30,6 +30,13 @@ nonisolated enum HistorySchema {
             tags.attributeType = .stringAttributeType
             tags.isOptional = true
             record.properties.append(tags)
+        }
+        if !legacy && version >= 6 {
+            let pinned = NSAttributeDescription()
+            pinned.name = "isPinned"
+            pinned.attributeType = .booleanAttributeType
+            pinned.defaultValue = false
+            record.properties.append(pinned)
         }
         let appointment = entity("Visit", [
             "doctor": .stringAttributeType, "hospital": .stringAttributeType,

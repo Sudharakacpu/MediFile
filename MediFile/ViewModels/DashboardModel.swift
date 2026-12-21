@@ -43,6 +43,12 @@ final class DashboardModel {
         try await writer().attachment(for: id, scope: member.scope)
     }
 
+    func togglePin(_ record: MedicalRecord) async throws {
+        guard record.scope == member.scope else { throw MediFileError.profileUnavailable }
+        try await writer().setPinned(!record.isPinned, id: record.id, scope: member.scope)
+        await refresh()
+    }
+
     func remove(_ id: UUID) async throws {
         try await writer().removeRecord(id, scope: member.scope)
         await refresh()

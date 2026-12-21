@@ -12,6 +12,11 @@ struct DemoRepository: RecordRepository {
         return try await store.attachment(for: id, scope: scope)
     }
 
+    func setPinned(_ pinned: Bool, id: UUID, scope: ProfileScope) async throws {
+        guard scope == Self.member.scope else { throw MediFileError.profileUnavailable }
+        try await store.setPinned(pinned, id: id, scope: scope)
+    }
+
     func removeRecord(_ id: UUID, scope: ProfileScope) async throws {
         guard scope == Self.member.scope else { throw MediFileError.profileUnavailable }
         try await store.removeRecord(id, scope: scope)

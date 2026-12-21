@@ -9,6 +9,7 @@ protocol HistoryRepository: Sendable {
 nonisolated protocol RecordRepository: HistoryRepository {
     func save(_ record: MedicalRecord, file: Data?) async throws
     func attachment(for id: UUID, scope: ProfileScope) async throws -> Data
+    func setPinned(_ pinned: Bool, id: UUID, scope: ProfileScope) async throws
     func removeRecord(_ id: UUID, scope: ProfileScope) async throws
 }
 

@@ -100,7 +100,8 @@ actor HistoryStore: RecordRepository {
                                      category: category, date: try row.field("date"),
                                      verifiedText: try row.field("verifiedText"),
                                      fileDigest: row.value(forKey: "digest") as? Data,
-                                     tags: row.value(forKey: "tags") as? String ?? "")
+                                     tags: row.value(forKey: "tags") as? String ?? "",
+                                     isPinned: row.value(forKey: "isPinned") as? Bool ?? false)
             }
             let visits = try Self.children("Visit", profile, context).map { row in
                 Appointment(id: try row.field("id"), scope: scope, doctor: try row.field("doctor"),
@@ -145,6 +146,17 @@ actor HistoryStore: RecordRepository {
                 throw MediFileError.itemUnavailable
             }
             return data
+        }
+    }
+
+    /// Update only local presentation state, preserving attachments and synced fields.
+    func setPinned(_ pinned: Bool, id: UUID, scope: ProfileScope) throws {
+        try transaction { context in
+            let owner = try Self.owner(scope, context)
+            guard let row = try Self.find("Record", id, owner, context) else {
+                throw MediFileError.itemUnavailable
+            }
+            row.setValue(pinned, forKey: "isPinned")
         }
     }
 
