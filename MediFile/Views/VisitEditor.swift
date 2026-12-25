@@ -5,6 +5,8 @@ struct VisitEditor: View {
     @Environment(DashboardModel.self) private var dashboard
     @Environment(\.dismiss) private var dismiss
     private let original: Appointment?
+    private let source: Appointment?
+    private let anchor: Date
     @State private var doctor: String
     @State private var hospital: String
     @State private var date: Date
@@ -14,14 +16,23 @@ struct VisitEditor: View {
     @State private var busy = false
     @State private var failed = false
 
-    init(visit: Appointment? = nil, suggestedDate: Date? = nil) {
+    init(visit: Appointment? = nil, suggestedDate: Date? = nil, followUpFor source: Appointment? = nil) {
+        self.source = source
+        let base = max(source?.date ?? .now, Date.now)
+        anchor = base
+        let next = source.flatMap { _ in Calendar.current.date(byAdding: .day, value: 7, to: base) }
         original = visit
-        _doctor = State(initialValue: visit?.doctor ?? "")
-        _hospital = State(initialValue: visit?.hospital ?? "")
-        _date = State(initialValue: visit?.date ?? suggestedDate ?? Date.now.addingTimeInterval(3600))
+        _doctor = State(initialValue: visit?.doctor ?? source?.doctor ?? "")
+        _hospital = State(initialValue: visit?.hospital ?? source?.hospital ?? "")
+        _date = State(initialValue: visit?.date ?? suggestedDate ?? next ?? Date.now.addingTimeInterval(3600))
         _notes = State(initialValue: visit?.notes ?? "")
         _followUp = State(initialValue: visit?.needsFollowUp ?? false)
         _minutes = State(initialValue: (visit?.reminderDate ?? .distantPast) > .now ? visit?.reminderMinutes : nil)
+    }
+
+    private var invalidFollowUp: Bool {
+        guard let source else { return false }
+        return date <= max(source.date, Date.now) || source.scope != dashboard.member.scope
     }
 
     private var invalidReminder: Bool {
@@ -35,9 +46,24 @@ struct VisitEditor: View {
                 Text(verbatim: dashboard.member.name)
                 TextField("Doctor name", text: $doctor)
                 TextField("Hospital or clinic", text: $hospital)
+                if source != nil {
+                    Menu("Choose interval", systemImage: "calendar.badge.clock") {
+                        Button("1 week") { setInterval(.day, 7) }
+                        Button("2 weeks") { setInterval(.day, 14) }
+                        Button("1 month") { setInterval(.month, 1) }
+                        Button("3 months") { setInterval(.month, 3) }
+                    }
+                }
                 DatePicker("Date and time", selection: $date)
+                if invalidFollowUp {
+                    Label("Choose a future time after the original visit.", systemImage: "exclamationmark.triangle")
+                }
             } header: {
                 Text("Appointment details")
+            } footer: {
+                if source != nil {
+                    Text("Intervals start from today or the original visit, whichever is later. Saving creates a separate appointment and leaves the original follow-up status unchanged.")
+                }
             }
             Section {
                 Picker("Reminder", selection: $minutes) {
@@ -59,12 +85,12 @@ struct VisitEditor: View {
             }
             if busy { ProgressView("Saving…") }
         }
-        .navigationTitle(original == nil ? "New appointment" : "Edit appointment")
+        .navigationTitle(source != nil ? "Schedule follow-up" : (original == nil ? "New appointment" : "Edit appointment"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save") { Task { await save() } }
-                    .disabled(busy || invalidReminder || doctor.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .disabled(busy || invalidFollowUp || invalidReminder || doctor.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
         }
         .disabled(busy)
@@ -74,8 +100,14 @@ struct VisitEditor: View {
         }
     }
 
+    private func setInterval(_ unit: Calendar.Component, _ value: Int) {
+        if let result = Calendar.current.date(byAdding: unit, value: value, to: anchor) {
+            date = result
+        }
+    }
+
     private func save() async {
-        guard !busy, !invalidReminder else { return }
+        guard !busy, !invalidFollowUp, !invalidReminder else { return }
         busy = true
         defer { busy = false }
         let visit = Appointment(id: original?.id ?? UUID(), scope: dashboard.member.scope,
