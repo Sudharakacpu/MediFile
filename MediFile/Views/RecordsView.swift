@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 
 struct RecordsView: View {
     let records: [MedicalRecord]
@@ -34,20 +35,23 @@ struct RecordsView: View {
         }
     }
 
-    private var matches: [MedicalRecord] {
+    private var overviewRecords: [MedicalRecord] {
         let range = dateRange
         return records.filter { record in
             guard range?.contains(record.date) != false else { return false }
             return (!pinnedOnly || record.isPinned) && matchesSearch(record)
-        }.sorted {
+        }
+    }
+
+    private var matches: [MedicalRecord] {
+        overviewRecords.filter { category == nil || $0.category == category }.sorted {
             if $0.isPinned != $1.isPinned { return $0.isPinned }
             return $0.date > $1.date
         }
     }
 
     private func matchesSearch(_ item: MedicalRecord) -> Bool {
-        return (category == nil || category == item.category)
-            && (query.isEmpty || item.title.localizedStandardContains(query)
+        return (query.isEmpty || item.title.localizedStandardContains(query)
                 || item.verifiedText.localizedStandardContains(query) || item.tags.localizedStandardContains(query))
     }
 
@@ -77,6 +81,13 @@ struct RecordsView: View {
                         }
                     DatePicker("Through", selection: $end, in: calendar.startOfDay(for: start)...,
                                displayedComponents: .date)
+                }
+            }
+            Section {
+                DisclosureGroup {
+                    RecordBreakdown(records: overviewRecords, selection: $category)
+                } label: {
+                    Label("Records overview", systemImage: "chart.pie")
                 }
             }
             Section("Medical timeline") {
@@ -178,5 +189,68 @@ struct RecordRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// Compare categories within the search, date and pin filters before narrowing the timeline.
+private struct RecordBreakdown: View {
+    let records: [MedicalRecord]
+    @Binding var selection: RecordCategory?
+
+    var body: some View {
+        let totals = Dictionary(grouping: records, by: \.category).mapValues(\.count)
+        let categories = RecordCategory.allCases.filter { totals[$0] != nil }
+        if records.isEmpty {
+            Text("No records to summarize with these filters.")
+                .foregroundStyle(.secondary)
+        } else {
+            Chart(categories, id: \.self) { category in
+                SectorMark(
+                    angle: .value("Records", totals[category, default: 0]),
+                    innerRadius: .ratio(0.64),
+                    angularInset: 1.5
+                )
+                .cornerRadius(4)
+                .foregroundStyle(category.tint)
+                .opacity(selection == nil || selection == category ? 1 : 0.35)
+            }
+            .frame(height: 170)
+            .overlay {
+                Text(records.count, format: .number)
+                    .font(.title.bold())
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.5)
+                    .frame(maxWidth: 88)
+            }
+            .accessibilityHidden(true)
+            Button {
+                selection = nil
+            } label: {
+                HStack {
+                    Text("All categories")
+                    Spacer()
+                    Text(records.count, format: .number)
+                    if selection == nil { Image(systemName: "checkmark") }
+                }
+                .frame(minHeight: 44)
+            }
+            .accessibilityAddTraits(selection == nil ? .isSelected : [])
+            ForEach(categories, id: \.self) { category in
+                Button {
+                    selection = selection == category ? nil : category
+                } label: {
+                    HStack {
+                        CategoryIcon(category: category)
+                        Text(category.title).foregroundStyle(.primary)
+                        Spacer()
+                        Text(totals[category, default: 0], format: .number).monospacedDigit()
+                        if selection == category { Image(systemName: "checkmark") }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .accessibilityAddTraits(selection == category ? .isSelected : [])
+                .accessibilityHint("Toggles this category in the medical timeline.")
+            }
+        }
     }
 }

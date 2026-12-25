@@ -4,18 +4,69 @@ struct AppointmentsView: View {
     let visits: [Appointment]
     var followUpsOnly = false
 
+    @Environment(\.calendar) private var calendar
+    @State private var selectedDay = Date.now
+    @State private var showingCalendar = false
+    @State private var query = ""
+
+    private var suggestedDate: Date? {
+        guard showingCalendar && !followUpsOnly else { return nil }
+        let nextHour = Date.now.addingTimeInterval(3600)
+        if calendar.isDate(selectedDay, inSameDayAs: nextHour) { return nextHour }
+        return calendar.date(bySettingHour: 9, minute: 0, second: 0, of: selectedDay)
+    }
+
     private enum Filter { case upcoming, past, pending }
     @State private var filter = Filter.upcoming
     @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
         let now = Date.now
-        let ordered = visits.sorted { $0.date < $1.date }
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ordered = visits.filter {
+            term.isEmpty || $0.doctor.localizedStandardContains(term)
+                || $0.hospital.localizedStandardContains(term)
+        }.sorted { $0.date < $1.date }
         let pending = ordered.filter(\.needsFollowUp)
         List {
             if followUpsOnly {
                 Section("Pending follow-ups") { rows(pending) }
                 NavigationLink("View all appointments") { AppointmentsView(visits: visits) }
+            } else if showingCalendar {
+                let day = calendar.startOfDay(for: selectedDay)
+                let earlier = ordered.last { $0.date < day }
+                let later = ordered.first { $0.date > day && !calendar.isDate($0.date, inSameDayAs: day) }
+                Section {
+                    DatePicker("Appointment date", selection: $selectedDay, displayedComponents: .date)
+                        .datePickerStyle(.graphical)
+                        .labelsHidden()
+                        .listRowInsets(EdgeInsets())
+                    HStack {
+                        Button {
+                            if let earlier { selectedDay = earlier.date }
+                        } label: {
+                            Image(systemName: "chevron.backward").frame(width: 44, height: 44)
+                        }
+                        .disabled(earlier == nil)
+                        .accessibilityLabel("Previous day with appointments")
+                        Spacer()
+                        Button("Today") { selectedDay = .now }
+                        Spacer()
+                        Button {
+                            if let later { selectedDay = later.date }
+                        } label: {
+                            Image(systemName: "chevron.forward").frame(width: 44, height: 44)
+                        }
+                        .disabled(later == nil)
+                        .accessibilityLabel("Next day with appointments")
+                    }
+                    .buttonStyle(.borderless)
+                }
+                Section {
+                    rows(ordered.filter { calendar.isDate($0.date, inSameDayAs: day) })
+                } header: {
+                    Text(day, format: .dateTime.weekday().month().day().year())
+                }
             } else {
                 Group {
                     if size.isAccessibilitySize { filters.pickerStyle(.menu) }
@@ -34,10 +85,24 @@ struct AppointmentsView: View {
                 }
             }
         }
+        .searchable(text: $query, prompt: "Search doctors and hospitals")
         .navigationTitle(followUpsOnly ? "Follow-ups" : "Appointments")
         .toolbar {
-            NavigationLink { VisitEditor() } label: {
-                Label("Add appointment", systemImage: "plus")
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if !followUpsOnly {
+                    Button {
+                        showingCalendar.toggle()
+                    } label: {
+                        if showingCalendar {
+                            Label("Show list", systemImage: "list.bullet")
+                        } else {
+                            Label("Show calendar", systemImage: "calendar")
+                        }
+                    }
+                }
+                NavigationLink { VisitEditor(suggestedDate: suggestedDate) } label: {
+                    Label("Add appointment", systemImage: "plus")
+                }
             }
         }
     }
@@ -52,7 +117,14 @@ struct AppointmentsView: View {
 
     @ViewBuilder
     private func rows(_ items: [Appointment]) -> some View {
-        if items.isEmpty { Text("No appointments").foregroundStyle(.secondary) }
+        if items.isEmpty {
+            if query.isEmpty {
+                Text("No appointments").foregroundStyle(.secondary)
+            } else {
+                Text("No matching appointments").foregroundStyle(.secondary)
+                Button("Clear search") { query = "" }
+            }
+        }
         ForEach(items) { visit in
             NavigationLink { VisitDetails(visit: visit) } label: { VisitRow(visit: visit) }
         }
