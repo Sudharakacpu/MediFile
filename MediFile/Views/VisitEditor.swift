@@ -14,11 +14,11 @@ struct VisitEditor: View {
     @State private var busy = false
     @State private var failed = false
 
-    init(visit: Appointment? = nil) {
+    init(visit: Appointment? = nil, suggestedDate: Date? = nil) {
         original = visit
         _doctor = State(initialValue: visit?.doctor ?? "")
         _hospital = State(initialValue: visit?.hospital ?? "")
-        _date = State(initialValue: visit?.date ?? Date.now.addingTimeInterval(3600))
+        _date = State(initialValue: visit?.date ?? suggestedDate ?? Date.now.addingTimeInterval(3600))
         _notes = State(initialValue: visit?.notes ?? "")
         _followUp = State(initialValue: visit?.needsFollowUp ?? false)
         _minutes = State(initialValue: (visit?.reminderDate ?? .distantPast) > .now ? visit?.reminderMinutes : nil)
