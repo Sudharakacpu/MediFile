@@ -181,6 +181,12 @@ struct VisitDetails: View {
                         if current.notes.isEmpty { Text("No notes") }
                         else { Text(verbatim: current.notes) }
                     }
+                    NavigationLink {
+                        VisitEditor(followUpFor: current)
+                    } label: {
+                        Label("Schedule follow-up", systemImage: "calendar.badge.plus")
+                    }
+                    .accessibilityHint("Starts a new appointment with the same doctor and hospital.")
                     Button(current.needsFollowUp ? "Complete follow-up" : "Mark for follow-up") {
                         var changed = current
                         changed.needsFollowUp.toggle()
