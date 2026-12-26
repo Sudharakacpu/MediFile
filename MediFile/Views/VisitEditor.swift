@@ -85,6 +85,7 @@ struct VisitEditor: View {
             }
             if busy { ProgressView("Saving…") }
         }
+        .mediBackdrop(.indigo)
         .navigationTitle(source != nil ? "Schedule follow-up" : (original == nil ? "New appointment" : "Edit appointment"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

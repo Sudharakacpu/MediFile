@@ -129,7 +129,7 @@ struct UnlockView: View {
             .frame(maxWidth: 500)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .mediBackdrop(.cyan)
     }
 }
 

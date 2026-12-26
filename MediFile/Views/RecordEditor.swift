@@ -105,6 +105,7 @@ struct RecordEditor: View {
             ClassificationSection(text: title + "\n" + verifiedText, category: $category, tags: $tags)
             if busy { ProgressView("Processing…") }
         }
+        .mediBackdrop(.blue)
         .navigationTitle(original == nil ? "Add record" : "Edit record")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

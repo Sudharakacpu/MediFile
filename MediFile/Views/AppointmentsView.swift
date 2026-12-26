@@ -86,6 +86,7 @@ struct AppointmentsView: View {
             }
         }
         .searchable(text: $query, prompt: "Search doctors and hospitals")
+        .mediBackdrop(.indigo)
         .navigationTitle(followUpsOnly ? "Follow-ups" : "Appointments")
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
@@ -215,6 +216,7 @@ struct VisitDetails: View {
             }
         }
         .disabled(busy)
+        .mediBackdrop(.indigo)
         .navigationTitle("Appointment")
     }
 }

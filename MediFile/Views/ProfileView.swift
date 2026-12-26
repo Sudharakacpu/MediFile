@@ -44,6 +44,7 @@ struct ProfileView: View {
                 Button("Show introduction") { showingWelcome = true }
             }
         }
+        .mediBackdrop(.teal)
         .navigationTitle("Profile")
         .sheet(isPresented: $editing) {
             ProfileEditor(member: member)
@@ -120,6 +121,7 @@ private struct ProfileEditor: View {
                 if let error { Label { Text(error) } icon: { Image(systemName: "exclamationmark.triangle") } }
             }
             .disabled(saving)
+            .mediBackdrop(.teal)
             .navigationTitle("Edit profile")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(saving)

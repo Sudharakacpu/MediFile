@@ -20,7 +20,7 @@ struct WelcomeView: View {
             .frame(maxWidth: 530)
             .frame(maxWidth: .infinity)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .mediBackdrop(.teal)
     }
 
     private func feature(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {

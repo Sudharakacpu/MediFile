@@ -53,6 +53,7 @@ struct RecordDetails: View {
                 ContentUnavailableView("Record unavailable", systemImage: "doc")
             }
         }
+        .mediBackdrop(.blue)
         .navigationTitle("Record details")
         .disabled(deleting)
         .confirmationDialog("Delete this record and its attachment?", isPresented: $confirming, titleVisibility: .visible) {

@@ -56,6 +56,7 @@ struct ScanIntroView: View {
                 Label("Keep all four corners in view.", systemImage: "viewfinder")
             }
         }
+        .mediBackdrop(.mint)
         .navigationTitle("Scan")
     }
 }

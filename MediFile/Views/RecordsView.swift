@@ -5,6 +5,11 @@ struct RecordsView: View {
     let records: [MedicalRecord]
     @Binding var category: RecordCategory?
     var selection: Binding<UUID?>? = nil
+    private enum TagFilter: Hashable {
+        case all, untagged, named(String)
+    }
+
+    @State private var tagFilter = TagFilter.all
     @State private var pinnedOnly = false
     @State private var query = ""
     @State private var adding = false
@@ -35,12 +40,48 @@ struct RecordsView: View {
         }
     }
 
-    private var overviewRecords: [MedicalRecord] {
+    private var candidates: [MedicalRecord] {
         let range = dateRange
         return records.filter { record in
             guard range?.contains(record.date) != false else { return false }
             return (!pinnedOnly || record.isPinned) && matchesSearch(record)
         }
+    }
+
+    /// Match whole tags so selecting “lab” does not include “laboratory”.
+    private var overviewRecords: [MedicalRecord] {
+        guard tagFilter != .all else { return candidates }
+        return candidates.filter { record in
+            let tags = DocumentClassifier.normalizedTags(record.tags)
+            switch tagFilter {
+            case .all: return true
+            case .untagged: return tags.isEmpty
+            case .named(let key): return tags.contains { $0.lowercased() == key }
+            }
+        }
+    }
+
+    private var tagPicker: some View {
+        let visible = candidates.filter { category == nil || category == $0.category }
+        let groups = visible.map { DocumentClassifier.normalizedTags($0.tags) }
+        let index = Dictionary(grouping: groups.joined(), by: { $0.lowercased() })
+        let keys = index.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+        let untagged = groups.count(where: { $0.isEmpty })
+        return Picker(selection: $tagFilter) {
+            Text("All tags").tag(TagFilter.all)
+            Text("Untagged (\(untagged))").tag(TagFilter.untagged)
+            ForEach(keys, id: \.self) { key in
+                let entries = index[key] ?? []
+                Text("\(entries.first ?? key) (\(entries.count))").tag(TagFilter.named(key))
+            }
+            if case .named(let key) = tagFilter, index[key] == nil {
+                Text("\(key) (0)").tag(TagFilter.named(key))
+            }
+        } label: {
+            Label("Browse tags", systemImage: "tag")
+        }
+        .pickerStyle(.menu)
+        .accessibilityHint("Filters records by one exact tag or finds records without tags.")
     }
 
     private var matches: [MedicalRecord] {
@@ -61,6 +102,7 @@ struct RecordsView: View {
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.clear)
             Section {
+                tagPicker
                 Toggle(isOn: $pinnedOnly) {
                     Label("Pinned only", systemImage: "pin.fill")
                 }
@@ -96,6 +138,7 @@ struct RecordsView: View {
                         Label("No matching records", systemImage: "folder")
                     } actions: {
                         Button("Clear filters") {
+                            tagFilter = .all
                             pinnedOnly = false
                             period = .all
                             category = nil
@@ -129,6 +172,7 @@ struct RecordsView: View {
         .sheet(isPresented: $adding) {
             NavigationStack {
                 RecordEditor(category: category ?? .other) {
+                    tagFilter = .all
                     pinnedOnly = false
                     period = .all
                     category = nil
@@ -145,6 +189,7 @@ struct RecordsView: View {
         .sheet(isPresented: $exporting) {
             ReportBuilder(records: matches)
         }
+        .mediBackdrop(.blue)
         .navigationTitle("Medical Records")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {

@@ -27,7 +27,7 @@ struct DashboardView: View {
                 .padding(.vertical, 12)
             }
         }
-        .background(Color(uiColor: .systemGroupedBackground))
+        .mediBackdrop(.teal)
         .navigationTitle("MediFile")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
