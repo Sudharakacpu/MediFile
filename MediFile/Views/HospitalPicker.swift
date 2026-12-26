@@ -40,11 +40,14 @@ struct HospitalLocation: View {
 private final class MapLocator: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     var position: MapCameraPosition = .automatic
+    var fix: CLLocation?
     var locating = false
     var showUser = false
     var unavailable = false
 
     func locate() {
+        fix = nil
+        unavailable = false
         locating = true
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
@@ -72,6 +75,7 @@ private final class MapLocator: NSObject, CLLocationManagerDelegate {
         Task { @MainActor in
             guard self.locating else { return }
             self.locating = false
+            self.fix = locations.last
             self.showUser = true
             self.position = .region(.init(center: point, latitudinalMeters: 4000, longitudinalMeters: 4000))
         }
@@ -81,6 +85,77 @@ private final class MapLocator: NSObject, CLLocationManagerDelegate {
         Task { @MainActor in
             self.locating = false
             self.unavailable = true
+        }
+    }
+}
+
+/// Estimates use a single location fix and remain in memory while the visit is open.
+struct TravelEstimate: View {
+    let pin: HospitalPin
+    let appointment: Date
+    @State private var locator = MapLocator()
+    @State private var walking = false
+    @State private var loading = false
+    @State private var arrival: Date?
+    @State private var minutes: Int?
+    @State private var failed = false
+
+    var body: some View {
+        Section {
+            Picker("Travel mode", selection: $walking) {
+                Text("Driving").tag(false)
+                Text("Walking").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .disabled(loading || locator.locating)
+            .onChange(of: walking) {
+                arrival = nil
+                minutes = nil
+                failed = false
+            }
+            Button("Estimate travel time", systemImage: "clock") {
+                arrival = nil
+                minutes = nil
+                failed = false
+                locator.locate()
+            }
+            .disabled(loading || locator.locating)
+            if loading || locator.locating {
+                ProgressView("Checking travel time…")
+            } else if locator.unavailable {
+                Text("Location unavailable. Check Location Services and MediFile permissions in Settings.")
+            } else if failed {
+                Text("No estimate available. Check your connection or try another travel mode.")
+            } else if let minutes, let arrival {
+                LabeledContent("Travel time") { Text("\(minutes) min") }
+                LabeledContent("Estimated arrival") {
+                    Text(arrival, format: .dateTime.month().day().hour().minute())
+                }
+                if appointment > .now && arrival > appointment {
+                    Label("Estimated arrival is after your appointment.", systemImage: "exclamationmark.triangle")
+                }
+            }
+        } header: {
+            Text("Trip to hospital")
+        } footer: {
+            Text("Tap Estimate to send your current location and hospital pin to Apple Maps. Estimates assume you leave at the time of the request.")
+        }
+        .task(id: locator.fix?.timestamp) {
+            guard let origin = locator.fix else { return }
+            loading = true
+            defer { loading = false }
+            let request = MKDirections.Request()
+            request.source = MKMapItem(location: origin, address: nil)
+            request.destination = MKMapItem(location: CLLocation(latitude: pin.latitude, longitude: pin.longitude), address: nil)
+            request.transportType = walking ? .walking : .automobile
+            do {
+                let response = try await MKDirections(request: request).calculateETA()
+                try Task.checkCancellation()
+                minutes = Int(ceil(response.expectedTravelTime / 60))
+                arrival = response.expectedArrivalDate
+            } catch {
+                if !Task.isCancelled { failed = true }
+            }
         }
     }
 }

@@ -175,6 +175,8 @@ struct VisitDetails: View {
                     VisitRow(visit: current)
                     if let pin = current.destination {
                         HospitalLocation(name: current.hospital, pin: pin)
+                        TravelEstimate(pin: pin, appointment: current.date)
+                            .id([pin.latitude, pin.longitude])
                     }
                     if let date = current.reminderDate {
                         Section("Reminder time") {

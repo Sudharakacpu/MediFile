@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Show your position on the map to help you find a nearby hospital or clinic.</string>
+	<string>Show your position to find nearby hospitals and estimate travel time to a selected clinic.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
