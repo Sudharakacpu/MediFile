@@ -9,6 +9,8 @@ struct VisitEditor: View {
     private let anchor: Date
     @State private var doctor: String
     @State private var hospital: String
+    @State private var destination: HospitalPin?
+    @State private var choosingPlace = false
     @State private var date: Date
     @State private var notes: String
     @State private var minutes: Int?
@@ -22,6 +24,7 @@ struct VisitEditor: View {
         anchor = base
         let next = source.flatMap { _ in Calendar.current.date(byAdding: .day, value: 7, to: base) }
         original = visit
+        _destination = State(initialValue: (visit ?? source)?.destination)
         _doctor = State(initialValue: visit?.doctor ?? source?.doctor ?? "")
         _hospital = State(initialValue: visit?.hospital ?? source?.hospital ?? "")
         _date = State(initialValue: visit?.date ?? suggestedDate ?? next ?? Date.now.addingTimeInterval(3600))
@@ -45,7 +48,22 @@ struct VisitEditor: View {
             Section {
                 Text(verbatim: dashboard.member.name)
                 TextField("Doctor name", text: $doctor)
-                TextField("Hospital or clinic", text: $hospital)
+                TextField("Hospital or clinic", text: Binding(
+                    get: { hospital },
+                    set: { hospital = $0; destination = nil }
+                ))
+                Button(destination == nil ? "Choose hospital on map" : "Change hospital location",
+                       systemImage: "map") { choosingPlace = true }
+                    .sheet(isPresented: $choosingPlace) {
+                        HospitalPicker(name: hospital, pin: destination) { name, pin in
+                            hospital = name
+                            destination = pin
+                        }
+                    }
+                if let destination {
+                    HospitalLocation(name: hospital, pin: destination)
+                    Button("Remove location", role: .destructive) { self.destination = nil }
+                }
                 if source != nil {
                     Menu("Choose interval", systemImage: "calendar.badge.clock") {
                         Button("1 week") { setInterval(.day, 7) }
@@ -114,7 +132,7 @@ struct VisitEditor: View {
         let visit = Appointment(id: original?.id ?? UUID(), scope: dashboard.member.scope,
                                 doctor: doctor.trimmingCharacters(in: .whitespacesAndNewlines),
                                 hospital: hospital, date: date, notes: notes,
-                                reminderMinutes: minutes, needsFollowUp: followUp)
+                                reminderMinutes: minutes, needsFollowUp: followUp, destination: destination)
         do {
             try await access.saveVisit(visit)
             dismiss()

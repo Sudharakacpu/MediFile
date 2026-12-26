@@ -173,6 +173,9 @@ struct VisitDetails: View {
                let current = history.appointments.first(where: { $0.id == visit.id }) {
                 List {
                     VisitRow(visit: current)
+                    if let pin = current.destination {
+                        HospitalLocation(name: current.hospital, pin: pin)
+                    }
                     if let date = current.reminderDate {
                         Section("Reminder time") {
                             Text(date, format: .dateTime.year().month().day().hour().minute())

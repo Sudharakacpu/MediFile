@@ -9,7 +9,7 @@ extension HistorySchema {
         )
         let destination = coordinator.managedObjectModel
         guard !destination.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata) else { return }
-        let candidates = [makeModel(legacy: true), makeModel(version: 2), makeModel(version: 3), makeModel(version: 4), makeModel(version: 5)]
+        let candidates = [makeModel(legacy: true), makeModel(version: 2), makeModel(version: 3), makeModel(version: 4), makeModel(version: 5), makeModel(version: 6)]
         guard let source = candidates.first(where: {
             $0.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata)
         }) else {

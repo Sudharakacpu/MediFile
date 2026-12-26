@@ -106,7 +106,13 @@ struct HospitalPicker: View {
         NavigationStack {
             List {
                 Section {
-                    TextField("Hospital or clinic name", text: $query)
+                    TextField("Hospital or clinic name", text: Binding(
+                        get: { query },
+                        set: { value in
+                            query = value
+                            if selected?.address != nil { selected = nil }
+                        }
+                    ))
                         .submitLabel(.search)
                         .onSubmit { search() }
                         .onChange(of: query) { results = []; message = nil }
@@ -192,6 +198,7 @@ struct HospitalPicker: View {
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = term.isEmpty ? String(localized: "Hospital") : term
         if let region { request.region = region }
+        selected = nil
         searching = true
         message = nil
         results = []

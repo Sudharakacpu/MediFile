@@ -108,7 +108,10 @@ actor HistoryStore: RecordRepository {
                             hospital: try row.field("hospital"), date: try row.field("date"),
                             notes: try row.field("notes"),
                             reminderMinutes: row.value(forKey: "reminderMinutes") as? Int,
-                            needsFollowUp: row.value(forKey: "needsFollowUp") as? Bool ?? false)
+                            needsFollowUp: row.value(forKey: "needsFollowUp") as? Bool ?? false,
+                            destination: (row.value(forKey: "destination") as? Data).flatMap {
+                                try? JSONDecoder().decode(HospitalPin.self, from: $0)
+                            })
             }
             return MedicalHistory(records: records, appointments: visits)
         }
@@ -249,6 +252,7 @@ private extension HistoryStore {
         row.setValuesForKeys(["profile": profile, "id": visit.id, "doctor": visit.doctor,
                               "hospital": visit.hospital, "date": visit.date, "notes": visit.notes,
                               "needsFollowUp": visit.needsFollowUp])
+        row.setValue(try visit.destination.map { try JSONEncoder().encode($0) }, forKey: "destination")
         row.setValue(visit.reminderMinutes, forKey: "reminderMinutes")
     }
 }

@@ -38,6 +38,13 @@ nonisolated struct Appointment: Identifiable, Sendable, Equatable {
     let notes: String
     var reminderMinutes: Int?
     var needsFollowUp = false
+    var destination: HospitalPin?
+}
+
+nonisolated struct HospitalPin: Codable, Equatable, Sendable {
+    let latitude: Double
+    let longitude: Double
+    let address: String?
 }
 
 nonisolated struct MedicalHistory: Sendable {
