@@ -99,21 +99,6 @@
 			path = MediFileWidgets;
 			sourceTree = "<group>";
 		};
-		6DFE78BA300F347C00274433 /* new */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = new;
-			sourceTree = "<group>";
-		};
-		6DFE78CD300F347E00274433 /* newTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = newTests;
-			sourceTree = "<group>";
-		};
-		6DFE78D7300F347E00274433 /* newUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = newUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -174,9 +159,6 @@
 			isa = PBXGroup;
 			children = (
 				6D7FEC9430D7EB8D0091A844 /* MediFileWidgetsExtension.entitlements */,
-				6DFE78BA300F347C00274433 /* new */,
-				6DFE78CD300F347E00274433 /* newTests */,
-				6DFE78D7300F347E00274433 /* newUITests */,
 				6D7C162E30D7D63D003C070F /* MediFile */,
 				6D7FEC8430D7EB7F0091A844 /* MediFileWidgets */,
 				6D7FEC7F30D7EB7F0091A844 /* Frameworks */,
@@ -261,9 +243,6 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				6DFE78BA300F347C00274433 /* new */,
-			);
 			name = new;
 			packageProductDependencies = (
 			);
@@ -284,9 +263,6 @@
 			dependencies = (
 				6DFE78CC300F347E00274433 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				6DFE78CD300F347E00274433 /* newTests */,
-			);
 			name = newTests;
 			packageProductDependencies = (
 			);
@@ -306,9 +282,6 @@
 			);
 			dependencies = (
 				6DFE78D6300F347E00274433 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				6DFE78D7300F347E00274433 /* newUITests */,
 			);
 			name = newUITests;
 			packageProductDependencies = (
